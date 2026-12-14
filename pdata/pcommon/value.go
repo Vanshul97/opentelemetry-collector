@@ -154,6 +154,7 @@ func (v Value) getState() *internal.State {
 func (v Value) FromRaw(iv any) error {
 	switch tv := iv.(type) {
 	case nil:
+		v.getState().AssertMutable()
 		v.getOrig().Value = nil
 	case string:
 		v.SetStr(tv)

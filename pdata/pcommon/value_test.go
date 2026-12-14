@@ -898,3 +898,12 @@ func generateTestValueBytes() Value {
 	v.Bytes().FromRaw([]byte("String bytes"))
 	return v
 }
+
+func TestValueFromRawNilReadOnly(t *testing.T) {
+	state := internal.NewState()
+	state.MarkReadOnly()
+	v := newValue(&internal.AnyValue{Value: &internal.AnyValue_StringValue{StringValue: "v"}}, state)
+
+	assert.Panics(t, func() { _ = v.FromRaw(nil) })
+	assert.Equal(t, "v", v.Str())
+}
